@@ -1,0 +1,29 @@
+/* styles.css */
+
+/* Body tweaks */
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* Custom header styling */
+header .navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+/* Active nav-link highlight */
+.nav-link.active {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* Footer links hover style */
+footer a:hover {
+  color: #ffc107;
+}
+
+/* Page body padding */
+main.container {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}

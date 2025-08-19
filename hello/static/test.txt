@@ -1,0 +1,9 @@
+this is a test file of static files
+
+
+
+                <!--<li><a class="dropdown-item" href="{% url 'another_service' %}">Another Action</a></li>-->
+                
+                <li><a class="dropdown-item" href="{% url 'something_else' %}">Something else here</a></li>
+                
+                <li><a class="dropdown-item" href="{% url 'services' %}">Our Services</a></li>

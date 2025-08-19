@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Home | My Nomura Clone{% endblock %}</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/styles_nomura.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <!-- Header & Navbar -->
+  <header class="bg-danger">
+    <div class="container d-flex justify-content-between align-items-center py-2 text-white">
+      <a href="{% url 'home' %}" class="h4 mb-0 text-white text-decoration-none">MY NOMURA</a>
+      <nav>
+        <ul class="nav">
+          <li class="nav-item"><a class="nav-link px-2 text-white" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link px-2 text-white" href="#">Who We Are</a></li>
+          <li class="nav-item"><a class="nav-link px-2 text-white" href="#">What We Do</a></li>
+          <li class="nav-item"><a class="nav-link px-2 text-white" href="#">Media Room</a></li>
+          <li class="nav-item"><a class="nav-link px-2 text-white" href="#">Careers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container my-4">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <div class="container">
+      <p class="mb-1">© 2025 My Firm. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main_nomura.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% extends 'nomura_clone.html' %}
+
+{% block title %}Home | My Nomura Clone{% endblock %}
+
+{% block extra_css %}
+  <style>
+    .feature-card img { height: 200px; object-fit: cover; }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <!-- Hero Carousel -->
+  <div id="heroCarousel" class="carousel slide mb-4" data-bs-ride="carousel" data-bs-interval="3000">
+    <div class="carousel-inner">
+      {% for item in hero_items %}
+      <div class="carousel-item {% if forloop.first %}active{% endif %}">
+        <img src="{{ item.img }}" class="d-block w-100" alt="Slide">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>{{ item.title }}</h5>
+          <p>{{ item.sub }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- Feature Cards Grid -->
+  <div class="row g-3">
+    {% for card in feature_cards %}
+    <div class="col-md-4">
+      <div class="card feature-card shadow-sm">
+        <img src="{{ card.img }}" class="card-img-top" alt="{{ card.title }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ card.title }}</h5>
+          <p class="card-text">{{ card.desc }}</p>
+          <a href="{{ card.link }}" class="btn btn-outline-primary">Read more</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Hero carousel and cards loaded ✔️');
+    });
+  </script>
+{% endblock %}

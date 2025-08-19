@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Square Area Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: url('/static/your_bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        .container {
+            max-width: 600px;
+            margin-top: 100px;
+            background-color: rgba(0, 0, 0, 0.5); /* semi-transparent */
+            padding: 30px;
+            border-radius: 12px;
+        }
+        input[type=number] {
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center">📐 Square Area Calculator</h2>
+        <form method="post" action="/area/">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="length" class="form-label">Length of Side of Square</label>
+                <input type="number" class="form-control" id="length" name="length" placeholder="Your length" required>
+            </div>
+            <input type="submit" value="Area" class="btn btn-light">
+        </form>
+
+        {% if request.method == "POST" and area %}
+            <h2 class="mt-4"><strong>Area: {{ area }}</strong></h2>
+        {% endif %}
+
+        {% if error %}
+            <div class="alert alert-danger mt-3">
+                {{ error }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
